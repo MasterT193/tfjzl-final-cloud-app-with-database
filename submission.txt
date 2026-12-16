@@ -1,0 +1,35 @@
+
+IBM DJANGO FINAL PROJECT
+Creating an Online Course Application
+
+Submission Option: Option 1 - AI-Graded Submission
+
+GitHub Repository:
+https://github.com/MasterT193/tfjzl-final-cloud-app-with-database
+
+models.py:
+https://github.com/MasterT193/tfjzl-final-cloud-app-with-database/blob/main/onlinecourse/models.py
+
+Implementation:
+- Course and learner management
+- Course enrollment
+- Assessment questions and choices
+- Assessment submission
+- Automatic grading
+- Pass/fail evaluation
+- Detailed assessment results
+- Assessment retake functionality
+- Login and authentication protection
+
+Testing:
+- Learner registration and login
+- Course enrollment
+- 100% assessment result
+- 50% assessment result
+- 0% assessment result
+- Detailed results display
+- Assessment retake
+- Unauthorized access protection
+- Login redirect after authentication
+
+Project Status: Completed and tested.

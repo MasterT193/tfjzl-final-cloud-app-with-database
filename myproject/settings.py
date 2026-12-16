@@ -126,3 +126,8 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 MEDIA_ROOT = os.path.join(STATIC_ROOT, 'media')
 MEDIA_URL = '/media/'
 
+
+# Authentication redirects
+LOGIN_URL = '/onlinecourse/login/'
+LOGIN_REDIRECT_URL = '/onlinecourse/'
+LOGOUT_REDIRECT_URL = '/onlinecourse/'

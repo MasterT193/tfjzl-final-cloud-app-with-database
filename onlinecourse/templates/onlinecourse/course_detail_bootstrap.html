@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-     {% load static %}
+    {% load static %}
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
@@ -14,7 +15,7 @@
     <nav class="navbar navbar-light bg-light">
         <div class="container-fluid">
             <div class="navbar-header">
-                  <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Home</a>
+                <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Home</a>
             </div>
             <ul class="nav navbar-nav navbar-right">
                 {% if user.is_authenticated %}
@@ -27,8 +28,8 @@
                     <form class="form-inline" action="{% url 'onlinecourse:login' %}" method="post">
                         {% csrf_token %}
                         <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Username" name="username" >
-                            <input type="password" class="form-control" placeholder="Username" name="psw" >
+                            <input type="text" class="form-control" placeholder="Username" name="username">
+                            <input type="password" class="form-control" placeholder="Password" name="psw">
                             <button class="btn btn-primary" type="submit">Login</button>
                             <a class="btn btn-link" href="{% url 'onlinecourse:registration' %}">Sign Up</a>
                         </div>
@@ -41,16 +42,74 @@
 
     <!-- Page content -->
     <div class="container-fluid">
-            <h2>{{ course.name }}</h2>
-            <div class="card-columns-vertical">
-                {% for lesson in course.lesson_set.all %}
-                    <div class="card mt-1">
-                        <div class="card-header"><h5>Lesson {{lesson.order|add:1}}: {{lesson.title}}</h5></div>
-                        <div class="card-body">{{lesson.content}}</div>
-                    </div>
-                {% endfor %}
+        <h2>{{ course.name }}</h2>
+        <div class="card-columns-vertical">
+            {% for lesson in course.lesson_set.all %}
+            <div class="card mt-1">
+                <div class="card-header">
+                    <h5>Lesson {{lesson.order|add:1}}: {{lesson.title}}</h5>
+                </div>
+                <div class="card-body">{{lesson.content}}</div>
             </div>
-            <!-- Course detail template changes go here -->
+            {% endfor %}
+        </div>
+
+        {% if user.is_authenticated %}
+        {% if is_enrolled %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4>Course Assessment</h4>
+            </div>
+
+            <div class="card-body">
+                <form action="{% url 'onlinecourse:submit' course.id %}" method="post">
+                    {% csrf_token %}
+
+                    {% for question in course.question_set.all %}
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <strong>
+                                Question {{ forloop.counter }}:
+                                {{ question.content }}
+                            </strong>
+                            <span class="badge badge-info">
+                                {{ question.grade }} marks
+                            </span>
+                        </div>
+
+                        <div class="card-body">
+                            {% for choice in question.choice_set.all %}
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="choice_{{ question.id }}"
+                                    value="{{ choice.id }}" id="choice_{{ choice.id }}" required>
+                                <label class="form-check-label" for="choice_{{ choice.id }}">
+                                    {{ choice.content }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary mt-3">
+                        Submit Assessment
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        {% else %}
+        <a class="btn btn-primary mt-3" href="{% url 'onlinecourse:enroll' course.id %}">
+            Enroll in Course
+        </a>
+        {% endif %}
+        {% else %}
+        <div class="alert alert-info mt-3">
+            Please log in to enroll and attempt the assessment.
+        </div>
+        {% endif %}
+
     </div>
 </body>
+
 </html>
