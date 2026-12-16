@@ -5,84 +5,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Assessment Results</title>
+    <title>Exam Results</title>
+
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
 </head>
 
 <body>
-<div class="container mt-4">
 
-    <h2>{{ course.name }} - Assessment Results</h2>
+<div class="container mt-4 mb-5">
 
+    <!-- Course heading -->
+    <h2>{{ course.name }} - Exam Results</h2>
+
+    <!-- Final score -->
     <div class="card mt-3">
         <div class="card-body">
-            <h4>Your Score: {{ earned_marks }} / {{ total_marks }}</h4>
-            <h5>Percentage: {{ grade }}%</h5>
+            <h4>Final Score: {{ grade }}/100</h4>
+            <h5>Marks Obtained: {{ earned_marks }} / {{ total_marks }}</h5>
         </div>
     </div>
 
+    <!-- Pass or Fail message -->
     {% if grade > 80 %}
         <div class="alert alert-success mt-3">
-            Congratulations! You passed the assessment.
+            <h4>
+                <b>Congratulations, {{ user.first_name }}!</b>
+            </h4>
+            You have passed the exam and completed the course
+            with score {{ grade }}/100.
         </div>
     {% else %}
         <div class="alert alert-danger mt-3">
-            You did not pass the assessment. Please review the lessons and try again.
+            <h4><b>Failed</b></h4>
+            Sorry, {{ user.first_name }}! You have failed the exam
+            with score {{ grade }}/100.
         </div>
+
         <a class="btn btn-outline-primary"
            href="{% url 'onlinecourse:course_details' course.id %}">
-            Retake Assessment
+            Retake Exam
         </a>
     {% endif %}
 
-    <h4 class="mt-4">Detailed Results</h4>
+    <!-- Detailed exam results -->
+    <h4 class="mt-4">Detailed Exam Results</h4>
 
-    {% for result in question_results %}
+    {% for question in course.question_set.all %}
         <div class="card mt-3">
-            <div class="card-header">
-                <strong>Question {{ forloop.counter }}:</strong>
-                {{ result.question.content }}
 
-                {% if result.is_correct %}
-                    <span class="badge badge-success float-right">Correct</span>
-                {% else %}
-                    <span class="badge badge-danger float-right">Incorrect</span>
-                {% endif %}
+            <div class="card-header">
+                <h5>{{ question.content }}</h5>
             </div>
 
             <div class="card-body">
 
-                {% for choice in result.choices %}
-                    <p>
-                        {{ choice.content }}
+                <div class="form-group">
 
-                        {% if choice.is_correct %}
-                            <span class="badge badge-success">Correct Answer</span>
-                        {% endif %}
+                    {% for choice in question.choice_set.all %}
+                        <div class="form-check">
 
-                        {% if choice in result.selected_choice %}
-                            <span class="badge badge-info">Your Answer</span>
-                        {% endif %}
-                    </p>
-                {% endfor %}
+                            {% if choice.is_correct and choice in selected_choices %}
+                                <div class="text-success">
+                                    Correct answer: {{ choice.content }}
+                                </div>
+
+                            {% elif choice.is_correct and choice not in selected_choices %}
+                                <div class="text-warning">
+                                    Not selected: {{ choice.content }}
+                                </div>
+
+                            {% elif not choice.is_correct and choice in selected_choices %}
+                                <div class="text-danger">
+                                    Wrong answer: {{ choice.content }}
+                                </div>
+
+                            {% else %}
+                                <div>{{ choice.content }}</div>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+
+                </div>
 
                 <p>
-                    <strong>Marks:</strong>
-                    {{ result.marks }} / {{ result.question.grade }}
+                    <strong>Question Score:</strong>
+                    {% for result in question_results %}
+                        {% if result.question.id == question.id %}
+                            {{ result.marks }} / {{ question.grade }}
+                        {% endif %}
+                    {% endfor %}
                 </p>
 
             </div>
         </div>
+
     {% empty %}
-        <p>No questions were available for this assessment.</p>
+        <p>No questions were available for this exam.</p>
     {% endfor %}
 
-    <a class="btn btn-primary mt-4 mb-4"
+    <!-- Back to course -->
+    <a class="btn btn-primary mt-4"
        href="{% url 'onlinecourse:course_details' course.id %}">
         Back to Course
     </a>
 
 </div>
+
 </body>
 </html>
