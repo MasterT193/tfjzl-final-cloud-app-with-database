@@ -285,15 +285,20 @@ def show_exam_result(request, course_id, submission_id):
         if total_marks > 0 else 0
     )
 
+    
     context = {
         'course': course,
         'submission': submission,
         'selected_choices': selected_choices,
+        'selected_ids': list(
+            selected_choices.values_list('id', flat=True)
+        ),
         'question_results': question_results,
         'grade': round(grade, 2),
         'earned_marks': earned_marks,
         'total_marks': total_marks
     }
+
 
     return render(
         request,
