@@ -173,17 +173,21 @@ def enroll(request, course_id):
     )
 
 
+
 # Extract selected answers from exam form
 def extract_answers(request):
     submitted_answers = []
 
     for key in request.POST:
-        if key.startswith('choice'):
-            value = request.POST[key]
-            choice_id = int(value)
-            submitted_answers.append(choice_id)
+        if key.startswith('choice_'):
+            for value in request.POST.getlist(key):
+                try:
+                    submitted_answers.append(int(value))
+                except (ValueError, TypeError):
+                    continue
 
     return submitted_answers
+
 
 
 # Submit Exam
@@ -248,9 +252,13 @@ def show_exam_result(request, course_id, submission_id):
 
         total_marks += question.grade
 
-        selected_choice = selected_choices.filter(
+        
+        question_selected_choices = selected_choices.filter(
             question=question
-        ).first()
+        )
+
+        selected_choice = question_selected_choices
+
 
         selected_ids = list(
             selected_choices.filter(

@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +9,7 @@
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
 </head>
+
 <body>
 <div class="container mt-4">
 
@@ -50,6 +52,7 @@
             </div>
 
             <div class="card-body">
+
                 {% for choice in result.choices %}
                     <p>
                         {{ choice.content }}
@@ -58,7 +61,7 @@
                             <span class="badge badge-success">Correct Answer</span>
                         {% endif %}
 
-                        {% if result.selected_choice and choice.id == result.selected_choice.id %}
+                        {% if choice in result.selected_choice %}
                             <span class="badge badge-info">Your Answer</span>
                         {% endif %}
                     </p>
@@ -68,6 +71,7 @@
                     <strong>Marks:</strong>
                     {{ result.marks }} / {{ result.question.grade }}
                 </p>
+
             </div>
         </div>
     {% empty %}

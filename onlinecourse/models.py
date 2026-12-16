@@ -86,17 +86,17 @@ class Question(models.Model):
     def __str__(self):
         return "Question: " + self.content
 
+    
     def is_get_score(self, selected_ids):
-        all_answers = self.choice_set.filter(is_correct=True).count()
-        selected_correct = self.choice_set.filter(
-            is_correct=True,
-            id__in=selected_ids
-        ).count()
+        correct_ids = set(
+            self.choice_set.filter(is_correct=True)
+            .values_list('id', flat=True)
+        )
 
-        if all_answers == selected_correct:
-            return True
-        else:
-            return False
+        selected_ids = set(selected_ids)
+
+        return correct_ids == selected_ids
+
 
 
 
