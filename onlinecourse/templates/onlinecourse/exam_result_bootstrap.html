@@ -55,7 +55,7 @@
         <div class="card mt-3">
 
             <div class="card-header">
-                <h5>{{ question.content }}</h5>
+                <h5>{{ question.question_text }}</h5>
             </div>
 
             <div class="card-body">
@@ -67,21 +67,21 @@
 
                             {% if choice.is_correct and choice in selected_choices %}
                                 <div class="text-success">
-                                    Correct answer: {{ choice.content }}
+                                    Correct answer: {{ choice.choice_text }}
                                 </div>
 
                             {% elif choice.is_correct and choice not in selected_choices %}
                                 <div class="text-warning">
-                                    Not selected: {{ choice.content }}
+                                    Not selected: {{ choice.choice_text }}
                                 </div>
 
                             {% elif not choice.is_correct and choice in selected_choices %}
                                 <div class="text-danger">
-                                    Wrong answer: {{ choice.content }}
+                                    Wrong answer: {{ choice.choice_text }}
                                 </div>
 
                             {% else %}
-                                <div>{{ choice.content }}</div>
+                                <div>{{ choice.choice_text }}</div>
                             {% endif %}
 
                         </div>

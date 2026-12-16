@@ -1,35 +1,80 @@
+# IBM Django Final Project – Submission
 
-IBM DJANGO FINAL PROJECT
-Creating an Online Course Application
+**Submission Type:** Option 1 – AI-Graded Submission
 
-Submission Option: Option 1 - AI-Graded Submission
-
-GitHub Repository:
+**GitHub Repository:**
 https://github.com/MasterT193/tfjzl-final-cloud-app-with-database
 
-models.py:
+## Task 1 – Models Implementation
+
+**models.py:**
+
 https://github.com/MasterT193/tfjzl-final-cloud-app-with-database/blob/main/onlinecourse/models.py
 
-Implementation:
-- Course and learner management
-- Course enrollment
-- Assessment questions and choices
-- Assessment submission
-- Automatic grading
-- Pass/fail evaluation
-- Detailed assessment results
-- Assessment retake functionality
-- Login and authentication protection
+Implemented the required Django models, including Course, Instructor, Learner, Lesson, Question, Choice, Enrollment, and Submission.
 
-Testing:
-- Learner registration and login
-- Course enrollment
-- 100% assessment result
-- 50% assessment result
-- 0% assessment result
-- Detailed results display
-- Assessment retake
-- Unauthorized access protection
-- Login redirect after authentication
+## Task 2 – Django Admin Configuration
 
-Project Status: Completed and tested.
+**admin.py:**
+
+https://github.com/MasterT193/tfjzl-final-cloud-app-with-database/blob/main/onlinecourse/admin.py
+
+Configured Django Admin with model registrations, inline choices, lessons, and question administration.
+
+## Task 3 – Course Detail Template
+
+**course_detail_bootstrap.html:**
+
+https://github.com/MasterT193/tfjzl-final-cloud-app-with-database/blob/main/onlinecourse/templates/onlinecourse/course_detail_bootstrap.html
+
+Implemented course details, lesson display, enrollment functionality, and a collapsible exam section with multiple-selection checkboxes.
+
+## Task 4 – Test Data
+
+Created and verified the following test data through Django Admin:
+
+- Instructor: admin
+- Course: Learning Django
+- Lesson: What is Django
+- Question: Is Django a Python framework
+- Choice 1: Yes (Correct)
+- Choice 2: No (Incorrect)
+- Question Grade: 100
+
+Verified the course and exam through the learner-facing application.
+
+## Task 5 – Exam Submission and Evaluation
+
+**views.py:**
+
+https://github.com/MasterT193/tfjzl-final-cloud-app-with-database/blob/main/onlinecourse/views.py
+
+**urls.py:**
+
+https://github.com/MasterT193/tfjzl-final-cloud-app-with-database/blob/main/onlinecourse/urls.py
+
+Implemented exam submission, selected-choice processing, submission record creation, score calculation, and exam result routing.
+
+Tested multiple-selection scoring:
+- Correct answer: 100/100
+- Incorrect answer: 0/100
+- Correct and incorrect answers selected together: 0/100
+
+## Task 6 – Exam Result Template
+
+**exam_result_bootstrap.html:**
+
+https://github.com/MasterT193/tfjzl-final-cloud-app-with-database/blob/main/onlinecourse/templates/onlinecourse/exam_result_bootstrap.html
+
+Implemented Bootstrap-based exam result display, including pass/fail messages, final scores, detailed question results, correct and incorrect answer indicators, and exam retake functionality.
+
+**Final Screenshot:** 07-final.png
+
+## Final Verification
+
+- Django application tested locally.
+- Course enrollment verified.
+- Exam submission and evaluation verified.
+- Multiple-selection scoring verified.
+- Successful and unsuccessful exam attempts tested.
+- Changes committed and pushed to GitHub.
